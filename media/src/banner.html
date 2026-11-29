@@ -1,0 +1,118 @@
+<!doctype html>
+<!--
+  Source for media/banner-light.png, media/banner-dark.png and media/social-preview.png.
+  Edit SECTIONS below, then run media/render.sh to re-render the images.
+  Query parameters: theme=light|dark, mode=banner|social.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Awesome Productivity Techniques banner</title>
+<style>
+  html, body { margin: 0; padding: 0; background: transparent; }
+  body { font-family: "Avenir Next", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  #canvas { position: relative; overflow: hidden; }
+  .social #canvas { background: var(--page); }
+  /* The banner sits on a card, so it still reads if a viewer's theme and image don't match. */
+  .banner #canvas { box-sizing: border-box; background: var(--card); border: 1px solid var(--card-line); border-radius: 18px; }
+
+  .light { --page: #fafaf8; --card: #f6f8fa; --card-line: #e3e8ee; --ink: #1f2328; --muted: #59636e; }
+  .dark  { --page: #0d1117; --card: #151b23; --card-line: #262c36; --ink: #e6edf3; --muted: #9198a1; }
+
+  .tile {
+    position: absolute; box-sizing: border-box;
+    border-radius: calc(var(--t) * 0.12);
+    background: var(--bg); border: 1px solid var(--line);
+  }
+  .light .tile { --bg: hsl(var(--h) var(--s) 94%); --line: hsl(var(--h) calc(var(--s) * 0.7) 82%); --sym: hsl(var(--h) var(--s) 28%); --sub: hsl(var(--h) calc(var(--s) * 0.5) 34%); }
+  .dark  .tile { --bg: hsl(var(--h) calc(var(--s) * 0.45) 16%); --line: hsl(var(--h) calc(var(--s) * 0.45) 27%); --sym: hsl(var(--h) var(--s) 80%); --sub: hsl(var(--h) calc(var(--s) * 0.35) 70%); }
+
+  .num  { position: absolute; top: calc(var(--t) * 0.07); left: calc(var(--t) * 0.09); font-size: calc(var(--t) * 0.12); font-weight: 600; color: var(--sub); opacity: 0.85; }
+  .sym  { position: absolute; left: 0; right: 0; top: calc(var(--t) * 0.17); text-align: center; font-size: calc(var(--t) * 0.36); font-weight: 700; letter-spacing: -0.02em; color: var(--sym); }
+  .name { position: absolute; left: calc(var(--t) * 0.05); right: calc(var(--t) * 0.05); bottom: calc(var(--t) * 0.07); height: calc(var(--t) * 0.24); display: flex; align-items: flex-end; justify-content: center; text-align: center; font-size: calc(var(--t) * 0.105); line-height: 1.1; font-weight: 500; color: var(--sub); }
+
+  .label {
+    position: absolute; text-align: center; font-size: calc(var(--t) * 0.105); font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .light .label { color: hsl(var(--h) var(--s) 36%); }
+  .dark  .label { color: hsl(var(--h) var(--s) 72%); }
+
+  .copy { position: absolute; display: flex; flex-direction: column; justify-content: center; }
+  .eyebrow { font-size: calc(var(--t) * 0.13); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .title { font-size: calc(var(--t) * 0.5); font-weight: 700; line-height: 1.02; letter-spacing: -0.02em; color: var(--ink); margin-top: calc(var(--t) * 0.08); }
+  .line  { font-size: calc(var(--t) * 0.25); font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); margin-top: calc(var(--t) * 0.07); }
+  .tagline { font-size: calc(var(--t) * 0.17); font-weight: 500; color: var(--muted); margin-top: calc(var(--t) * 0.12); }
+</style>
+</head>
+<body>
+<div id="canvas"></div>
+<script>
+// Columns run left to right; taller columns sit at the edges, like a periodic table.
+// Numbers follow the order of the techniques in readme.md.
+const SECTIONS = [
+  { label: 'Tasks', h: 214, s: '62%', items: [[8, 'Gt', 'Getting Things Done'], [9, 'Wr', 'Weekly review'], [10, 'Iz', 'Inbox zero'], [11, 'Pk', 'Personal kanban'], [12, 'Bj', 'Bullet journal']] },
+  { label: 'Priorities', h: 2, s: '62%', items: [[4, 'Em', 'Eisenhower matrix'], [5, 'Ef', 'Eat the frog'], [6, 'Iv', 'Ivy Lee method'], [7, 'Pa', 'Pareto principle']] },
+  { label: 'Time', h: 28, s: '75%', items: [[1, 'Po', 'Pomodoro'], [2, 'Tb', 'Time blocking'], [3, 'Tx', 'Timeboxing']] },
+  { label: 'Focus', h: 266, s: '48%', items: [[13, 'Dw', 'Deep work'], [14, 'Bd', 'Body doubling'], [15, 'Dm', 'Digital minimalism']] },
+  { label: 'Habits', h: 148, s: '45%', items: [[16, 'Sm', 'SMART goals'], [17, 'Ii', 'Implementation intentions'], [18, 'Hs', 'Habit stacking']] },
+  { label: 'Reflection', h: 186, s: '55%', items: [[19, 'Ij', 'Interstitial journaling'], [20, 'Gr', 'Gibbs cycle'], [21, 'Wh', 'Wheel of life']] },
+  { label: 'Notes', h: 46, s: '70%', items: [[27, 'Cn', 'Cornell notes'], [28, 'Zk', 'Zettel-kasten'], [29, 'Pr', 'PARA method']] },
+  { label: 'Learning', h: 326, s: '52%', items: [[22, 'Ar', 'Active recall'], [23, 'Sr', 'Spaced repetition'], [24, 'In', 'Interleaving'], [25, 'Fy', 'Feynman technique'], [26, 'Sq', 'SQ3R']] },
+];
+
+const params = new URLSearchParams(location.search);
+const theme = params.get('theme') === 'dark' ? 'dark' : 'light';
+const mode = params.get('mode') === 'social' ? 'social' : 'banner';
+document.body.className = `${theme} ${mode}`;
+
+const L = mode === 'social'
+  ? { w: 1280, h: 640, t: 98, gap: 10, label: 26 }
+  : { w: 740, h: 500, t: 80, gap: 8, label: 22 };
+const rows = Math.max(...SECTIONS.map(s => s.items.length));
+const gridW = SECTIONS.length * L.t + (SECTIONS.length - 1) * L.gap;
+const gridH = L.label + rows * L.t + (rows - 1) * L.gap;
+const ox = (L.w - gridW) / 2;
+const oy = (L.h - gridH) / 2;
+const step = L.t + L.gap;
+
+const canvas = document.getElementById('canvas');
+canvas.style.width = `${L.w}px`;
+canvas.style.height = `${L.h}px`;
+canvas.style.setProperty('--t', `${L.t}px`);
+
+const el = (cls, css, html) => {
+  const d = document.createElement('div');
+  d.className = cls;
+  Object.assign(d.style, css);
+  if (html) d.innerHTML = html;
+  canvas.append(d);
+  return d;
+};
+
+SECTIONS.forEach((section, col) => {
+  const x = ox + col * step;
+  const firstRow = rows - section.items.length;
+  const hue = { '--h': section.h, '--s': section.s };
+  const labelEl = el('label', { left: `${x - 10}px`, width: `${L.t + 20}px`, top: `${oy + firstRow * step + L.label * 0.12}px`, ...hue }, section.label);
+  for (const [k, v] of Object.entries(hue)) labelEl.style.setProperty(k, v);
+  section.items.forEach(([num, sym, name], i) => {
+    const tile = el('tile', { left: `${x}px`, top: `${oy + L.label + (firstRow + i) * step}px`, width: `${L.t}px`, height: `${L.t}px` },
+      `<div class="num">${num}</div><div class="sym">${sym}</div><div class="name">${name.replace('-', '-<br>')}</div>`);
+    for (const [k, v] of Object.entries(hue)) tile.style.setProperty(k, v);
+  });
+});
+
+// Copy sits in the gap above the five shorter middle columns.
+const copyBox = {
+  left: `${ox + 2 * step}px`,
+  top: `${oy}px`,
+  width: `${5 * L.t + 4 * L.gap}px`,
+  height: `${2 * step}px`,
+};
+el('copy', copyBox, mode === 'social'
+  ? '<div class="eyebrow">Awesome list</div><div class="title">Productivity<br>Techniques</div><div class="tagline">Where each one came from, how to use it, what the research says.</div>'
+  : '<div class="eyebrow">Origins · Guides · Research</div><div class="line">From where each method started<br>to what the studies say about it.</div>');
+</script>
+</body>
+</html>

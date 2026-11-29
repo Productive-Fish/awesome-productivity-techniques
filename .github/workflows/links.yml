@@ -1,0 +1,22 @@
+name: Links
+
+# Checks every link once a month. A failed run means a link broke or moved.
+# 403 is accepted because publishers behind DOI links (Wiley, APA, ACM, SAGE,
+# INFORMS, OUP) refuse automated requests even when the page is fine.
+on:
+  schedule:
+    - cron: '0 6 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lychee:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --max-retries 3 --accept 200..=299,403,429 --user-agent "Mozilla/5.0" readme.md
+          fail: true
