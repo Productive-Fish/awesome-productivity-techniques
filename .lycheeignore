@@ -1,0 +1,3 @@
+# Links lychee can't check but that work in a browser. One regex per line.
+# briantracy.com refuses lychee's TLS handshake (checked by hand 2026-12-04).
+https://www\.briantracy\.com/blog/time-management/the-truth-about-frogs/
