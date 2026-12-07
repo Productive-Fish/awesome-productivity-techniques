@@ -42,6 +42,7 @@ Start from the problem you want to solve. The dots show how much research backs 
 | Aren't sure which part of life needs attention | ⚪ [Wheel of Life](#wheel-of-life)                                                                                            |
 | Want to learn from something that went wrong   | 🟡 [Gibbs' Reflective Cycle](#gibbs-reflective-cycle)                                                                        |
 | Forget what you studied                        | 🟢 [Active Recall](#active-recall) · 🟢 [Spaced Repetition](#spaced-repetition) · 🟢 [Interleaving](#interleaving)           |
+| Need to remember a list in order               | 🟡 [Memory Palace](#memory-palace)                                                                                           |
 | Read without really understanding              | 🟠 [Feynman Technique](#feynman-technique) · 🟡 [SQ3R](#sq3r)                                                                |
 | Take notes you never use again                 | 🟡 [Cornell Notes](#cornell-notes) · ⚪ [Zettelkasten](#zettelkasten) · ⚪ [PARA Method](#para-method)                         |
 
@@ -347,6 +348,18 @@ Read textbooks in five steps: survey, question, read, recite and review.
 - [Reading Efficacy: The SQ3R Method](https://ctl.stanford.edu/students/reading-efficacy-sq3r-method) - Stanford Center for Teaching and Learning checklist of the five steps for textbook chapters.
 - [SQ3R Reading Strategy and How to Apply It](https://productive.fish/blog/sq3r/) - Productive Fish guide to each step and how it helps you understand and remember what you read.
 - [SOAR Versus SQ3R](https://doi.org/10.1007/s11251-013-9295-0) - Jairam et al. (2014): college students using the SOAR system learned more than those using SQ3R.
+
+### Memory Palace
+
+Picture each item at a stop on a familiar route, then walk the route in your mind to recall them in order.
+
+🟡 **Some evidence.** A meta-analysis of 13 randomized trials found a medium benefit, with a high risk of bias.
+
+- [Rhetorica ad Herennium, Book III](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Rhetorica_ad_Herennium/3*.html) - The oldest surviving detailed description of the method, in a Roman handbook on public speaking from around 86 to 82 BC, in English on LacusCurtius.
+- [Memory Strategy: Memory Palace](https://ctl.stanford.edu/memory-strategy-memory-palace) - Stanford Center for Teaching and Learning's steps for building a palace, with a worked example that places six psychologists in a childhood home.
+- [Memory Palace: How to Use the Method of Loci, With an Example](https://productive.fish/blog/memory-palace/) - Productive Fish guide to building a palace in six steps, with a ten-stop worked example and the limits of the research.
+- [The Effectiveness of the Loci Method as a Mnemonic Device](https://doi.org/10.1177/1747021821993457) - Twomey and Kroneisen's 2021 meta-analysis of 13 randomized trials, mostly at universities: a medium benefit for recall (g = 0.65), with a high risk of bias.
+- [Mnemonic Training Reshapes Brain Networks to Support Superior Memory](https://pmc.ncbi.nlm.nih.gov/articles/PMC5439266/) - Dresler et al. (2017): beginners in Munich who trained for 40 days improved their recall of a 72-word list more than two control groups did.
 
 ## Note-Taking
 
