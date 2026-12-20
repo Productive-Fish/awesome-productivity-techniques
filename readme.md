@@ -360,6 +360,7 @@ Picture each item at a stop on a familiar route, then walk the route in your min
 - [Memory Palace: How to Use the Method of Loci, With an Example](https://productive.fish/blog/memory-palace/) - Productive Fish guide to building a palace in six steps, with a ten-stop worked example and the limits of the research.
 - [The Effectiveness of the Loci Method as a Mnemonic Device](https://doi.org/10.1177/1747021821993457) - Twomey and Kroneisen's 2021 meta-analysis of 13 randomized trials, mostly at universities: a medium benefit for recall (g = 0.65), with a high risk of bias.
 - [Mnemonic Training Reshapes Brain Networks to Support Superior Memory](https://pmc.ncbi.nlm.nih.gov/articles/PMC5439266/) - Dresler et al. (2017): beginners in Munich who trained for 40 days improved their recall of a 72-word list more than two control groups did.
+- [ReMynd](https://remyndai.com) - macOS desktop app that gives your computer local photographic memory for you and your AI agents. Captures focused windows and runs local audio transcription on your Mac, stored on your computer by default.
 
 ## Note-Taking
 
